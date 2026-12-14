@@ -35,7 +35,7 @@ To build every cover:
 for f in *.tex; do case "$f" in cover-layout.tex|all-covers.tex) ;; *) tectonic "$f";; esac; done
 ```
 
-`all-covers.tex` puts all ten covers on one page, volumes 1–5 on the top row and 6–10 on the bottom row. It places the compiled cover PDFs, so build the single covers first:
+`all-covers.tex` shows all ten covers standing on two white bookshelves, volumes 1–5 on the top shelf and 6–10 on the bottom one. It places the compiled cover PDFs, so build the single covers first:
 
 ```bash
 tectonic all-covers.tex
