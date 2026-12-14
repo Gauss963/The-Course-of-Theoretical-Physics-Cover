@@ -4,6 +4,8 @@ Cover pages for the ten volumes of Landau and Lifshitz's *Course of Theoretical 
 
 All ten covers share one layout file. Page size, positions, font sizes and the disc pattern are identical across the series. Only the colours and the text change from volume to volume.
 
+![The ten covers on two bookshelves](bookshelf.jpg)
+
 ## Volumes
 
 | Vol. | Title | Source file | Reference image |
