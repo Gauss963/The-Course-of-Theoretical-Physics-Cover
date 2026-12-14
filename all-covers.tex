@@ -1,0 +1,29 @@
+% All ten covers on one page: volumes 1-5 on the top row, 6-10 on the bottom row.
+% Each cover is placed from its own compiled PDF (vector, no raster), so build the
+% single covers first:
+%   for f in *.tex; do case "$f" in cover-layout.tex|all-covers.tex) ;; *) tectonic "$f";; esac; done
+%   tectonic all-covers.tex
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{graphicx}
+
+\def\coverW{595.276bp}  % A4
+\def\coverH{841.890bp}
+\def\gap{40bp}
+
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp]
+  % light grey backdrop so the white tops of the covers stay visible
+  \fill[black!8] (-40,40) rectangle ({5*595.276+4*40+40},{-2*841.890-40-40});
+  \foreach \file [count=\i from 0] in {
+      Mechanics, Field-theory, Quantum-Mechanics, Quantum-Electrodynamics, Statistical-Physics-1,
+      Fluid-Mechanics, Theory-of-Elasticity, Electrodynamics-of-Continuous-Media,
+      Statistical-Physics-2, Physical-Kinetics}
+  {
+    \pgfmathtruncatemacro{\col}{mod(\i,5)}
+    \pgfmathtruncatemacro{\row}{\i/5}
+    \node[anchor=north west,inner sep=0pt]
+      at ({\col*(595.276+40)},{-\row*(841.890+40)})
+      {\includegraphics[width=\coverW,height=\coverH]{\file.pdf}};
+  }
+\end{tikzpicture}
+\end{document}
